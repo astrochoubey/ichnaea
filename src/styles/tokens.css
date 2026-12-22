@@ -1,0 +1,127 @@
+/* ==========================================================================
+   ICHNAEA DESIGN TOKENS — "The Sunlit Archival Desk" / "Candlelit Study"
+   All foreground/background pairs verified WCAG 2.1 AA+ (see design/DESIGN.md)
+   ========================================================================== */
+
+:root {
+  --font-display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --font-ui: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-hand: 'Caveat', 'Segoe Print', cursive;
+
+  --radius-xs: 3px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  --ease-paper: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Light Mode — Sunlit Desk */
+  --bg-desk: #EAE4D7;
+  --bg-paper: #F8F5EE;
+  --bg-sheet: #FFFDF8;
+  --bg-grid: #F5F1E6;
+  --bg-butter-soft: #FAF0B8;
+  --bg-mint-soft: #E3ECDF;
+  --bg-blush-soft: #F9E4E1;
+  --bg-lilac-soft: #ECE4F0;
+  --bg-sky-soft: #E3ECF5;
+
+  --ink: #1F2124;
+  --ink-secondary: #4C4E52;
+  --ink-muted: #63605A;
+
+  --rule: #D8D1C3;
+  --rule-strong: #B7AEA0;
+  --rule-grid: rgba(110, 102, 85, 0.11);
+  --rule-margin: rgba(114, 54, 84, 0.24);
+
+  --accent-denim: #2F5885;
+  --accent-denim-hover: #24456A;
+  --on-denim: #FFFFFF;
+  --accent-vermilion: #B5352A;
+  --accent-vermilion-hover: #962920;
+  --on-vermilion: #FFFFFF;
+  --accent-ochre: #DFAD3C;
+  --accent-ochre-text: #7D560A;
+  --accent-sage: #3B6341;
+  --accent-sage-text: #2E5233;
+  --accent-plum: #723654;
+  --on-plum: #FFFFFF;
+
+  --hl-yellow: #F7E37A;
+  --hl-yellow-ink: #1F2124;
+  --hl-coral: #F4C8C2;
+  --hl-coral-ink: #5A1E18;
+  --hl-mint: #CCE2C7;
+  --hl-mint-ink: #1E3E23;
+  --hl-lilac: #E0CFE6;
+  --hl-lilac-ink: #3D1F4A;
+
+  --shadow-sheet: 0 1px 0 rgba(31, 33, 36, 0.06), 0 4px 12px -6px rgba(31, 33, 36, 0.09);
+  --shadow-insert: 0 2px 6px rgba(31, 33, 36, 0.07), 0 12px 26px -14px rgba(31, 33, 36, 0.16);
+  --shadow-spread: 0 16px 40px -22px rgba(31, 33, 36, 0.22), 0 0 0 1px var(--rule);
+  --shadow-spine: inset 14px 0 20px -18px rgba(31, 33, 36, 0.2);
+
+  --tape-bg: rgba(242, 224, 152, 0.58);
+  --tape-edge: rgba(180, 152, 70, 0.28);
+  --backdrop: rgba(24, 22, 18, 0.44);
+  --grain-opacity: 0.025;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  /* Dark Mode — Candlelit Study */
+  --bg-desk: #131210;
+  --bg-paper: #1C1A16;
+  --bg-sheet: #25221D;
+  --bg-grid: #191713;
+  --bg-butter-soft: #342E1B;
+  --bg-mint-soft: #1F2B21;
+  --bg-blush-soft: #342120;
+  --bg-lilac-soft: #2C2230;
+  --bg-sky-soft: #1D2733;
+
+  --ink: #F0EBE1;
+  --ink-secondary: #C9C1B3;
+  --ink-muted: #A09788;
+
+  --rule: #3A342B;
+  --rule-strong: #534B3E;
+  --rule-grid: rgba(224, 212, 188, 0.065);
+  --rule-margin: rgba(212, 146, 180, 0.28);
+
+  --accent-denim: #7AA8DB;
+  --accent-denim-hover: #94BBE6;
+  --on-denim: #121821;
+  --accent-vermilion: #E57368;
+  --accent-vermilion-hover: #EC8D84;
+  --on-vermilion: #1E1110;
+  --accent-ochre: #E3BA58;
+  --accent-ochre-text: #E3BA58;
+  --accent-sage: #8CC192;
+  --accent-sage-text: #A4D3A9;
+  --accent-plum: #D492B4;
+  --on-plum: #1E1218;
+
+  --hl-yellow: #564818;
+  --hl-yellow-ink: #FAF1CA;
+  --hl-coral: #542925;
+  --hl-coral-ink: #FBE0DC;
+  --hl-mint: #233C26;
+  --hl-mint-ink: #D8F0DA;
+  --hl-lilac: #3F2947;
+  --hl-lilac-ink: #F0DEF6;
+
+  --shadow-sheet: 0 1px 0 rgba(0, 0, 0, 0.45), 0 6px 16px -8px rgba(0, 0, 0, 0.5);
+  --shadow-insert: 0 4px 12px rgba(0, 0, 0, 0.35), 0 14px 30px -14px rgba(0, 0, 0, 0.55);
+  --shadow-spread: 0 18px 46px -22px rgba(0, 0, 0, 0.68), 0 0 0 1px var(--rule);
+  --shadow-spine: inset 14px 0 22px -18px rgba(0, 0, 0, 0.55);
+
+  --tape-bg: rgba(227, 186, 88, 0.2);
+  --tape-edge: rgba(227, 186, 88, 0.24);
+  --backdrop: rgba(8, 7, 5, 0.68);
+  --grain-opacity: 0.03;
+  color-scheme: dark;
+}

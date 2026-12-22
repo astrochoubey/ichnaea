@@ -84,16 +84,16 @@ A central view of your year and what to focus on next. See [Dashboard & Progress
 
 | Feature | Status |
 |---|---|
-| Theme of the Year | `TBD` |
-| Future Letters & Postcards | `TBD` |
-| Vision Board | `TBD` |
-| Yearly Brainstorming Space | `TBD` |
-| Goals of the Year | `TBD` |
-| Quarterly Planning | `TBD` |
-| Monthly Planning | `TBD` |
-| Weekly Planning | `TBD` |
-| Daily Planning | `TBD` |
-| Progress Dashboard | `TBD` |
+| Theme of the Year | ✅ Implemented |
+| Future Letters & Postcards | ✅ Implemented |
+| Vision Board | ✅ Implemented |
+| Yearly Brainstorming Space | ✅ Implemented |
+| Goals of the Year | ✅ Implemented |
+| Quarterly Planning | ✅ Implemented |
+| Monthly Planning | ✅ Implemented |
+| Weekly Planning | ✅ Implemented |
+| Daily Planning | ✅ Implemented |
+| Progress Dashboard | ✅ Implemented |
 
 ---
 
@@ -169,36 +169,94 @@ The dashboard is designed to answer two questions: **How far have I come?** and 
 
 | Layer | Technology |
 |---|---|
-| Frontend | `[To be added]` |
-| Backend | `[To be added]` |
-| Database | `[To be added]` |
-| Authentication | `[To be added]` |
-| Hosting / Deployment | `[To be added]` |
+| Frontend | React 19, TypeScript, Vite 6 |
+| Styling | Plain CSS with custom properties (`src/styles/tokens.css`, `src/styles/app.css`) implementing the *Sunlit Desk* / *Candlelit Study* design system |
+| Icons & Artwork | `lucide-react` monoline icons + original inline SVG stationery motifs & postcard scenes (`src/components/Motifs.tsx`) |
+| Persistence | Local-first IndexedDB (`ichnaea-db`) with `localStorage` fallback for text state and dedicated IndexedDB media storage for Vision Board images |
+| Backup | Single-file JSON export & restore (including embedded Vision Board image data) |
+| Authentication / Backend | None (single-user local-first app; no paid services or accounts required) |
+
+### Progress Calculation
+
+Ichnaea stores real links across `Yearly → Quarterly Step → Monthly Priority → Weekly Goal → Daily Task` and rolls progress upward without double-counting:
+
+- **Daily Task:** `100%` when checked, `0%` otherwise. Standalone tasks belong to no goal and do not alter goal progress.
+- **Weekly Goal:** Average of its linked daily tasks (or its own checkbox if it has none).
+- **Monthly Goal:** Average of its linked weekly goals, or direct daily tasks if none exist (otherwise its own checkbox).
+- **Quarterly Step:** Average of its linked monthly goals (otherwise its own checkbox).
+- **Yearly Goal:** Average of its root linked units (quarterly steps plus any unparented monthly, weekly, or daily items). Goals with **no linked items** fall back cleanly to their explicit manual status (`pending = 0%`, `ongoing = 50%`, `completed = 100%`).
+- **Overall Yearly Progress:** Arithmetic mean of all yearly goals.
 
 ---
 
 ## 🚀 Installation & Setup
 
-> [!IMPORTANT]
-> Setup instructions are still to be written. Replace the placeholders below with verified steps.
-
 **Prerequisites**
 
-- `[Required runtimes, tools and versions]`
+- Node.js `v24+` (tested on `v24.15.0`)
+- npm `11+` (tested on `11.12.1`)
 
 **Steps**
 
-1. Clone the repository: `[repository URL and command]`
-2. Install dependencies: `[command]`
-3. Configure the environment: `[required variables]`
-4. Start the application: `[command]`
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+2. Run type-checking and create a production build:
+   ```bash
+   npm run typecheck
+   npm run build
+   ```
+3. Start the development server:
+   ```bash
+   npm run dev
+   ```
+4. Or preview the production build locally:
+   ```bash
+   npm run preview
+   ```
 
 ---
 
 ## 📁 Project Structure
 
 ```text
-[Project structure to be added]
+ichnaea/
+├── design/
+│   ├── DESIGN.md              # Stage 1 art direction, tokens & contrast matrix
+│   └── style-preview.html     # Self-contained visual style preview
+├── index.html                 # Vite HTML entry point
+├── package.json
+├── tsconfig.json
+├── vite.config.ts
+└── src/
+    ├── main.tsx               # React entry point
+    ├── App.tsx                # App shell, year switcher, theme toggle, backup/restore
+    ├── vite-env.d.ts
+    ├── types/
+    │   └── ichnaea.ts         # Complete domain data model
+    ├── state/
+    │   └── IchnaeaContext.tsx # App state, autosave, backup & sample-data actions
+    ├── lib/
+    │   ├── dates.ts           # Date, ISO week, quarter & formatting helpers
+    │   ├── progress.ts        # Bottom-up progress rollup engine
+    │   ├── sampleData.ts      # Clearly labelled, removable 2027 sample notebook
+    │   └── storage.ts         # IndexedDB + localStorage persistence & media store
+    ├── styles/
+    │   ├── tokens.css         # Light (Sunlit Desk) & dark (Candlelit Study) tokens
+    │   └── app.css            # Stationery layout, textures & responsive rules
+    ├── components/
+    │   ├── ConfirmDialog.tsx  # Accessible confirmation modal for destructive actions
+    │   └── Motifs.tsx         # Original SVG compass, wax seal, postmark & postcards
+    └── views/
+        ├── DashboardView.tsx
+        ├── EnvisionView.tsx
+        ├── BrainstormView.tsx
+        ├── YearlyGoalsView.tsx
+        ├── QuarterlyView.tsx
+        ├── MonthlyView.tsx
+        ├── WeeklyView.tsx
+        └── DailyView.tsx
 ```
 
 ---

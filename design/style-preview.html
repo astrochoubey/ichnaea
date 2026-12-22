@@ -1,0 +1,2211 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ichnaea — Visual Style Preview (Stage 1)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       ICHNAEA DESIGN TOKENS — "The Sunlit Archival Desk"
+       Stage 1 Visual Style Preview (no app code yet)
+       ============================================================ */
+    :root {
+      --font-display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+      --font-ui: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --font-hand: 'Caveat', 'Segoe Print', cursive;
+
+      --radius-xs: 3px;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --radius-pill: 999px;
+
+      --ease-paper: cubic-bezier(0.22, 1, 0.36, 1);
+
+      /* Light Mode — Sunlit Desk */
+      --bg-desk: #EAE4D7;
+      --bg-paper: #F8F5EE;
+      --bg-sheet: #FFFDF8;
+      --bg-grid: #F5F1E6;
+      --bg-butter-soft: #FAF0B8;
+      --bg-mint-soft: #E3ECDF;
+      --bg-blush-soft: #F9E4E1;
+      --bg-lilac-soft: #ECE4F0;
+      --bg-sky-soft: #E3ECF5;
+
+      --ink: #1F2124;
+      --ink-secondary: #4C4E52;
+      --ink-muted: #63605A;
+
+      --rule: #D8D1C3;
+      --rule-strong: #B7AEA0;
+      --rule-grid: rgba(110, 102, 85, 0.11);
+      --rule-margin: rgba(114, 54, 84, 0.24);
+
+      --accent-denim: #2F5885;
+      --accent-denim-hover: #24456A;
+      --on-denim: #FFFFFF;
+      --accent-vermilion: #B5352A;
+      --on-vermilion: #FFFFFF;
+      --accent-ochre: #DFAD3C;
+      --accent-ochre-text: #7D560A;
+      --accent-sage: #3B6341;
+      --accent-sage-text: #2E5233;
+      --accent-plum: #723654;
+      --on-plum: #FFFFFF;
+
+      --hl-yellow: #F7E37A;
+      --hl-yellow-ink: #1F2124;
+      --hl-coral: #F4C8C2;
+      --hl-coral-ink: #5A1E18;
+      --hl-mint: #CCE2C7;
+      --hl-mint-ink: #1E3E23;
+      --hl-lilac: #E0CFE6;
+      --hl-lilac-ink: #3D1F4A;
+
+      --shadow-sheet: 0 1px 0 rgba(31,33,36,0.06), 0 4px 12px -6px rgba(31,33,36,0.09);
+      --shadow-insert: 0 2px 6px rgba(31,33,36,0.07), 0 12px 26px -14px rgba(31,33,36,0.16);
+      --shadow-spread: 0 16px 40px -22px rgba(31,33,36,0.22), 0 0 0 1px var(--rule);
+      --shadow-spine: inset 14px 0 20px -18px rgba(31,33,36,0.2);
+
+      --tape-bg: rgba(242, 224, 152, 0.56);
+      --tape-edge: rgba(180, 152, 70, 0.25);
+
+      --grain-opacity: 0.025;
+      color-scheme: light;
+    }
+
+    [data-theme="dark"] {
+      /* Dark Mode — Candlelit Study */
+      --bg-desk: #131210;
+      --bg-paper: #1C1A16;
+      --bg-sheet: #25221D;
+      --bg-grid: #191713;
+      --bg-butter-soft: #342E1B;
+      --bg-mint-soft: #1F2B21;
+      --bg-blush-soft: #342120;
+      --bg-lilac-soft: #2C2230;
+      --bg-sky-soft: #1D2733;
+
+      --ink: #F0EBE1;
+      --ink-secondary: #C9C1B3;
+      --ink-muted: #A09788;
+
+      --rule: #3A342B;
+      --rule-strong: #534B3E;
+      --rule-grid: rgba(224, 212, 188, 0.065);
+      --rule-margin: rgba(212, 146, 180, 0.28);
+
+      --accent-denim: #7AA8DB;
+      --accent-denim-hover: #94BBE6;
+      --on-denim: #121821;
+      --accent-vermilion: #E57368;
+      --on-vermilion: #1E1110;
+      --accent-ochre: #E3BA58;
+      --accent-ochre-text: #E3BA58;
+      --accent-sage: #8CC192;
+      --accent-sage-text: #A4D3A9;
+      --accent-plum: #D492B4;
+      --on-plum: #1E1218;
+
+      --hl-yellow: #564818;
+      --hl-yellow-ink: #FAF1CA;
+      --hl-coral: #542925;
+      --hl-coral-ink: #FBE0DC;
+      --hl-mint: #233C26;
+      --hl-mint-ink: #D8F0DA;
+      --hl-lilac: #3F2947;
+      --hl-lilac-ink: #F0DEF6;
+
+      --shadow-sheet: 0 1px 0 rgba(0,0,0,0.45), 0 6px 16px -8px rgba(0,0,0,0.5);
+      --shadow-insert: 0 4px 12px rgba(0,0,0,0.35), 0 14px 30px -14px rgba(0,0,0,0.55);
+      --shadow-spread: 0 18px 46px -22px rgba(0,0,0,0.68), 0 0 0 1px var(--rule);
+      --shadow-spine: inset 14px 0 22px -18px rgba(0,0,0,0.55);
+
+      --tape-bg: rgba(227, 186, 88, 0.2);
+      --tape-edge: rgba(227, 186, 88, 0.22);
+
+      --grain-opacity: 0.03;
+      color-scheme: dark;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-ui);
+      font-size: 15.5px;
+      line-height: 1.58;
+      color: var(--ink);
+      background-color: var(--bg-desk);
+      transition: background-color 260ms var(--ease-paper), color 220ms var(--ease-paper);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Ultra-subtle archival paper grain overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      opacity: var(--grain-opacity);
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    a {
+      color: var(--accent-denim);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-denim);
+      outline-offset: 2px;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .serif {
+      font-family: var(--font-display);
+    }
+
+    /* Paper textures */
+    .surface-graph {
+      background-color: var(--bg-grid);
+      background-image:
+        linear-gradient(to right, var(--rule-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--rule-grid) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .surface-ruled {
+      background-color: var(--bg-sheet);
+      background-image: linear-gradient(to bottom, transparent 31px, var(--rule-grid) 32px);
+      background-size: 100% 32px;
+    }
+
+    /* Top desk navigation bar */
+    .desk-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: color-mix(in srgb, var(--bg-desk) 88%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .desk-bar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      padding: 2px 7px;
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius-xs);
+    }
+
+    .jump-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+
+    .jump-nav a {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      text-decoration: none;
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+      transition: background-color 150ms var(--ease-paper), color 150ms var(--ease-paper);
+    }
+
+    .jump-nav a:hover {
+      background-color: var(--bg-paper);
+      color: var(--ink);
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      background-color: var(--bg-sheet);
+      color: var(--ink);
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-sheet);
+      cursor: pointer;
+      transition: transform 150ms var(--ease-paper), border-color 150ms var(--ease-paper);
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent-denim);
+    }
+
+    .theme-toggle:active {
+      transform: translateY(1px);
+    }
+
+    /* Main centered wrapper */
+    .preview-shell {
+      max-width: 1240px;
+      margin: 28px auto 64px;
+      padding: 0 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 44px;
+    }
+
+    /* Section eyebrows & headers */
+    .specimen-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .specimen-title {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      margin: 2px 0 0;
+    }
+
+    .specimen-note {
+      font-size: 14px;
+      color: var(--ink-secondary);
+      max-width: 46ch;
+      margin: 0;
+    }
+
+    /* Notebook Spread Container */
+    .notebook-spread {
+      background-color: var(--bg-paper);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-spread);
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Hero Frontispiece — Denim Slate Header Band (inspired by Image 3) */
+    .denim-band {
+      background-color: var(--accent-denim);
+      color: var(--on-denim);
+      padding: 28px 34px 26px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 24px;
+      align-items: end;
+    }
+
+    .hero-year-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .year-stamp {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      padding: 3px 9px;
+      border: 1px solid color-mix(in srgb, var(--on-denim) 45%, transparent);
+      border-radius: var(--radius-xs);
+    }
+
+    .dominante-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.9;
+    }
+
+    .hero-theme {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+
+    .hero-theme em {
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .hero-sub {
+      margin: 10px 0 0;
+      font-size: 14.5px;
+      opacity: 0.92;
+      max-width: 50ch;
+    }
+
+    /* Brass-ruler progress indicator in header */
+    .ruler-box {
+      background-color: color-mix(in srgb, var(--on-denim) 12%, transparent);
+      border: 1px solid color-mix(in srgb, var(--on-denim) 28%, transparent);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .ruler-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 12px;
+      margin-bottom: 9px;
+    }
+
+    .ruler-pct {
+      font-family: var(--font-mono);
+      font-size: 1.35rem;
+      font-weight: 600;
+    }
+
+    .ruler-track {
+      height: 10px;
+      border-radius: var(--radius-pill);
+      background-color: color-mix(in srgb, var(--on-denim) 22%, transparent);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .ruler-fill {
+      height: 100%;
+      width: 64%;
+      border-radius: var(--radius-pill);
+      background-color: #F6DA7B;
+      transition: width 320ms var(--ease-paper);
+    }
+
+    .ruler-ticks {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      opacity: 0.88;
+    }
+
+    /* Top Notebook Divider Tabs (inspired by Image 2) */
+    .divider-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 12px 24px 0;
+      background-color: var(--bg-desk);
+      border-bottom: 1px solid var(--rule);
+      overflow-x: auto;
+    }
+
+    .divider-tab {
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px 9px;
+      border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+      border: 1px solid transparent;
+      border-bottom: none;
+      color: var(--ink-secondary);
+      background: transparent;
+      white-space: nowrap;
+      cursor: default;
+    }
+
+    .divider-tab.active {
+      background-color: var(--bg-paper);
+      color: var(--ink);
+      border-color: var(--rule);
+      margin-bottom: -1px;
+      padding-bottom: 10px;
+      box-shadow: inset 0 3px 0 var(--accent-ochre);
+    }
+
+    /* Two-page Dashboard Spread + Vertical Month Rail */
+    .dashboard-wrap {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr 38px;
+    }
+
+    .page-left {
+      padding: 28px 30px;
+      border-right: 1px solid var(--rule);
+    }
+
+    .page-right {
+      padding: 28px 28px;
+      box-shadow: var(--shadow-spine);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Vertical Index Tabs (inspired by Image 1) */
+    .month-rail {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      border-left: 1px solid var(--rule);
+      background-color: var(--bg-grid);
+    }
+
+    .month-tab {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      padding: 3px 0;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      border-left: 2px solid transparent;
+    }
+
+    .month-tab.active {
+      color: var(--accent-denim);
+      font-weight: 700;
+      border-left-color: var(--accent-denim);
+      padding-left: 3px;
+    }
+
+    /* Ledger Status Counts */
+    .ledger-counts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .ledger-cell {
+      background-color: var(--bg-sheet);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+
+    .ledger-num {
+      font-family: var(--font-display);
+      font-size: 1.7rem;
+      font-weight: 500;
+      line-height: 1.1;
+    }
+
+    .ledger-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    /* Goal Rows */
+    .goal-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .goal-row {
+      padding: 15px 4px;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .goal-row:first-child {
+      border-top: 1px solid var(--rule);
+    }
+
+    .goal-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .goal-title {
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .goal-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: var(--radius-xs);
+      line-height: 1.35;
+    }
+
+    .chip-yellow { background-color: var(--hl-yellow); color: var(--hl-yellow-ink); }
+    .chip-coral  { background-color: var(--hl-coral);  color: var(--hl-coral-ink); }
+    .chip-mint   { background-color: var(--hl-mint);   color: var(--hl-mint-ink); }
+    .chip-lilac  { background-color: var(--hl-lilac);  color: var(--hl-lilac-ink); }
+    .chip-sky    { background-color: var(--bg-sky-soft); color: var(--accent-denim); border: 1px solid color-mix(in srgb, var(--accent-denim) 22%, transparent); }
+
+    .goal-pct {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+
+    .bar-track {
+      height: 6px;
+      background-color: var(--bg-desk);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      transition: width 300ms var(--ease-paper);
+    }
+
+    .bar-sage   { background-color: var(--accent-sage); }
+    .bar-denim  { background-color: var(--accent-denim); }
+    .bar-ochre  { background-color: var(--accent-ochre); }
+
+    /* Tipped-in Butter Sticky Note (inspired by Images 2 & 4) */
+    .butter-note {
+      background-color: var(--bg-butter-soft);
+      border: 1px solid color-mix(in srgb, var(--accent-ochre) 55%, var(--rule));
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-insert);
+      position: relative;
+    }
+
+    .butter-note::before {
+      content: "";
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1.5deg);
+      width: 68px;
+      height: 16px;
+      background-color: var(--tape-bg);
+      border: 1px solid var(--tape-edge);
+      border-radius: 2px;
+    }
+
+    .note-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .note-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    /* Interactive Checklist with Vermilion Ink Tick */
+    .ink-checklist {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .ink-item label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .ink-checkbox {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 17px;
+      height: 17px;
+      margin: 2px 0 0;
+      flex-shrink: 0;
+      border: 1.5px solid var(--rule-strong);
+      border-radius: var(--radius-xs);
+      background-color: var(--bg-sheet);
+      display: grid;
+      place-content: center;
+      cursor: pointer;
+      transition: background-color 140ms var(--ease-paper), border-color 140ms var(--ease-paper);
+    }
+
+    .ink-checkbox::after {
+      content: "";
+      width: 9px;
+      height: 5px;
+      border-left: 2px solid var(--on-vermilion);
+      border-bottom: 2px solid var(--on-vermilion);
+      transform: rotate(-45deg) scale(0);
+      margin-top: -2px;
+      transition: transform 160ms var(--ease-paper);
+    }
+
+    .ink-checkbox:checked {
+      background-color: var(--accent-vermilion);
+      border-color: var(--accent-vermilion);
+    }
+
+    .ink-checkbox:checked::after {
+      transform: rotate(-45deg) scale(1);
+    }
+
+    .ink-checkbox:checked + span {
+      text-decoration: line-through;
+      text-decoration-color: var(--accent-vermilion);
+      text-decoration-thickness: 1.5px;
+      color: var(--ink-muted);
+    }
+
+    .lineage {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent-denim);
+      background-color: var(--bg-sky-soft);
+      padding: 1px 6px;
+      border-radius: var(--radius-xs);
+      margin-top: 3px;
+    }
+
+    /* Milestones with Ochre left-stroke (inspired by Image 3) */
+    .milestone-card {
+      background-color: var(--bg-sheet);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+    }
+
+    .milestone-row {
+      display: flex;
+      gap: 12px;
+      padding: 8px 0 8px 12px;
+      border-left: 3px solid var(--accent-ochre);
+      margin-top: 10px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .milestone-row.urgent {
+      border-left-color: var(--accent-vermilion);
+    }
+
+    /* Quarterly Overview Mini-Grid */
+    .quarter-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .quarter-box {
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-xs);
+      padding: 8px 9px;
+      background-color: var(--bg-paper);
+    }
+
+    .quarter-box.current {
+      border-color: var(--accent-denim);
+      background-color: var(--bg-sky-soft);
+    }
+
+    .quarter-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .quarter-span {
+      height: 5px;
+      border-radius: var(--radius-pill);
+      background-color: var(--rule);
+      margin-top: 7px;
+      overflow: hidden;
+    }
+
+    .quarter-span > div {
+      height: 100%;
+      background-color: var(--accent-sage);
+      border-radius: var(--radius-pill);
+    }
+
+    /* ============================================================
+       VIGNETTE 2: Future Letter & Postcard Writing Desk
+       ============================================================ */
+    .writing-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 24px;
+      border-bottom: 1px solid var(--rule);
+      background-color: var(--bg-paper);
+      flex-wrap: wrap;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background-color: var(--bg-desk);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .segmented button {
+      border: none;
+      background: transparent;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      border-radius: calc(var(--radius-sm) - 2px);
+      cursor: pointer;
+      transition: background-color 150ms var(--ease-paper), color 150ms var(--ease-paper);
+    }
+
+    .segmented button[aria-selected="true"] {
+      background-color: var(--bg-sheet);
+      color: var(--ink);
+      box-shadow: var(--shadow-sheet);
+    }
+
+    .writing-stage {
+      padding: 34px 28px;
+      display: flex;
+      justify-content: center;
+      background-color: var(--bg-grid);
+    }
+
+    /* Archival Letter Sheet */
+    .letter-sheet {
+      width: 100%;
+      max-width: 720px;
+      background-color: var(--bg-sheet);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-insert);
+      padding: 40px 44px 36px 56px;
+      position: relative;
+      background-image:
+        linear-gradient(to right, transparent 36px, var(--rule-margin) 36px, var(--rule-margin) 37px, transparent 37px),
+        linear-gradient(to bottom, transparent 31px, var(--rule-grid) 32px);
+      background-size: 100% 100%, 100% 32px;
+    }
+
+    .letter-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .letter-stamp {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-plum);
+      border: 1px solid color-mix(in srgb, var(--accent-plum) 40%, transparent);
+      padding: 3px 9px;
+      border-radius: var(--radius-xs);
+      background-color: var(--bg-sheet);
+    }
+
+    .letter-body {
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      line-height: 1.78;
+      color: var(--ink);
+    }
+
+    .letter-body p {
+      margin: 0 0 18px;
+    }
+
+    .letter-salutation {
+      font-style: italic;
+      font-size: 1.28rem;
+      color: var(--accent-plum);
+      margin-bottom: 16px;
+    }
+
+    .letter-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-top: 26px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .letter-signoff {
+      font-family: var(--font-hand);
+      font-size: 1.9rem;
+      line-height: 1.05;
+      color: var(--ink);
+    }
+
+    .wax-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* Postcard */
+    .postcard-wrap {
+      width: 100%;
+      max-width: 740px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .postcard {
+      width: 100%;
+      background-color: var(--bg-sheet);
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-insert);
+      padding: 18px;
+      transition: opacity 200ms var(--ease-paper), transform 220ms var(--ease-paper);
+    }
+
+    .postcard-art-frame {
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--rule);
+      aspect-ratio: 16 / 9.4;
+      position: relative;
+      background-color: #EFE6D4;
+    }
+
+    .postcard-back-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr;
+      min-height: 300px;
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-sheet);
+    }
+
+    .postcard-msg {
+      padding: 26px 28px;
+      border-right: 1px solid var(--rule-strong);
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      line-height: 1.72;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .postcard-addr {
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .stamp-row {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .postage-stamp {
+      width: 58px;
+      height: 70px;
+      border: 2px dashed var(--rule-strong);
+      border-radius: 3px;
+      padding: 4px;
+      display: grid;
+      place-items: center;
+      background-color: var(--bg-sky-soft);
+      color: var(--accent-denim);
+    }
+
+    .address-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .address-line {
+      border-bottom: 1px solid var(--rule-strong);
+      padding-bottom: 4px;
+      font-family: var(--font-display);
+      font-size: 15px;
+      color: var(--ink);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      background-color: var(--bg-sheet);
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      color: var(--ink);
+      transition: border-color 150ms var(--ease-paper), background-color 150ms var(--ease-paper);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent-denim);
+      background-color: var(--bg-sky-soft);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+      background-color: var(--accent-denim);
+      color: var(--on-denim);
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background-color 150ms var(--ease-paper);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-denim-hover);
+    }
+
+    .btn-danger {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+      background-color: var(--accent-vermilion);
+      color: var(--on-vermilion);
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ============================================================
+       VIGNETTE 3: Brainstorming Graph Pad + Daily Tipped-In Sheet
+       ============================================================ */
+    .split-spread {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .brainstorm-pane {
+      padding: 26px 28px;
+      border-right: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .ink-toolbar {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 8px;
+      background-color: var(--bg-sheet);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-sheet);
+      flex-wrap: wrap;
+      width: fit-content;
+    }
+
+    .swatch-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--bg-sheet);
+      box-shadow: 0 0 0 1px var(--rule-strong);
+      cursor: pointer;
+      transition: transform 140ms var(--ease-paper);
+    }
+
+    .swatch-btn:hover { transform: scale(1.1); }
+    .swatch-btn[aria-pressed="true"] {
+      box-shadow: 0 0 0 2px var(--accent-denim);
+    }
+
+    .tool-pill {
+      border: 1px solid var(--rule);
+      background: var(--bg-paper);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+    }
+
+    .tool-pill[aria-pressed="true"] {
+      background: var(--accent-vermilion);
+      border-color: var(--accent-vermilion);
+      color: var(--on-vermilion);
+    }
+
+    .brainstorm-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .b-line {
+      margin: 0;
+      padding: 4px 8px;
+      border-radius: var(--radius-xs);
+      cursor: pointer;
+      transition: background-color 150ms var(--ease-paper);
+      border-left: 2px solid transparent;
+    }
+
+    .b-line:hover {
+      background-color: color-mix(in srgb, var(--bg-sheet) 70%, transparent);
+    }
+
+    .b-hl-yellow { background-color: var(--hl-yellow); color: var(--hl-yellow-ink); padding: 2px 6px; border-radius: 3px; }
+    .b-hl-coral  { background-color: var(--hl-coral);  color: var(--hl-coral-ink);  padding: 2px 6px; border-radius: 3px; }
+    .b-hl-mint   { background-color: var(--hl-mint);   color: var(--hl-mint-ink);   padding: 2px 6px; border-radius: 3px; }
+    .b-hl-lilac  { background-color: var(--hl-lilac);  color: var(--hl-lilac-ink);  padding: 2px 6px; border-radius: 3px; }
+    .b-strike {
+      text-decoration: line-through;
+      text-decoration-color: var(--accent-vermilion);
+      text-decoration-thickness: 1.75px;
+      color: var(--ink-muted);
+    }
+
+    /* Daily Pane (Image 4: ivory ruled pad + sage-mint schedule insert) */
+    .daily-pane {
+      padding: 26px 28px;
+      box-shadow: var(--shadow-spine);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .daily-insert {
+      display: grid;
+      grid-template-columns: 1.2fr 0.85fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .ruled-pad {
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-md);
+      padding: 18px 18px 20px;
+      box-shadow: var(--shadow-sheet);
+    }
+
+    .mint-sheet {
+      background-color: var(--bg-mint-soft);
+      border: 1px solid color-mix(in srgb, var(--accent-sage) 35%, var(--rule));
+      border-radius: var(--radius-md);
+      padding: 16px 16px 18px;
+      box-shadow: var(--shadow-insert);
+      color: var(--ink);
+    }
+
+    .time-row {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 8px;
+      padding: 7px 0;
+      border-bottom: 1px dashed color-mix(in srgb, var(--accent-sage) 32%, transparent);
+      font-size: 13px;
+      align-items: baseline;
+    }
+
+    .time-row:last-child { border-bottom: none; }
+
+    .time-slot {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent-sage-text);
+    }
+
+    /* ============================================================
+       TOKENS, SWATCHES, TYPE & MOTIFS SPECIMEN
+       ============================================================ */
+    .token-panel {
+      background-color: var(--bg-paper);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-spread);
+      padding: 28px 30px;
+    }
+
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .swatch-card {
+      background-color: var(--bg-sheet);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .swatch-color {
+      height: 56px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .swatch-info {
+      padding: 8px 10px;
+    }
+
+    .swatch-name {
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .swatch-hex {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .type-motifs-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      padding-top: 22px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .type-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .motif-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .motif-box {
+      background-color: var(--bg-sheet);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 116px;
+      text-align: center;
+    }
+
+    .motif-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .text-input {
+      background-color: var(--bg-sheet);
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: 14px;
+      color: var(--ink);
+      min-width: 220px;
+    }
+
+    .text-input::placeholder {
+      color: var(--ink-muted);
+    }
+
+    .preview-footer {
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+      padding: 8px 0 24px;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .denim-band {
+        grid-template-columns: 1fr;
+        padding: 24px;
+      }
+      .dashboard-wrap {
+        grid-template-columns: 1fr;
+      }
+      .page-left {
+        border-right: none;
+        border-bottom: 1px solid var(--rule);
+      }
+      .page-right {
+        box-shadow: none;
+      }
+      .month-rail {
+        flex-direction: row;
+        border-left: none;
+        border-top: 1px solid var(--rule);
+        overflow-x: auto;
+        padding: 8px 14px;
+        gap: 12px;
+      }
+      .month-tab {
+        writing-mode: horizontal-tb;
+        transform: none;
+        border-left: none;
+        border-bottom: 2px solid transparent;
+        padding: 4px 2px;
+      }
+      .month-tab.active {
+        border-left-color: transparent;
+        border-bottom-color: var(--accent-denim);
+        padding-left: 2px;
+      }
+      .split-spread,
+      .daily-insert,
+      .type-motifs-grid,
+      .postcard-back-grid {
+        grid-template-columns: 1fr;
+      }
+      .brainstorm-pane {
+        border-right: none;
+        border-bottom: 1px solid var(--rule);
+      }
+      .daily-pane {
+        box-shadow: none;
+      }
+      .postcard-msg {
+        border-right: none;
+        border-bottom: 1px solid var(--rule-strong);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .desk-bar-inner { padding: 10px 16px; }
+      .preview-shell { padding: 0 12px; margin-top: 18px; gap: 32px; }
+      .page-left, .page-right, .brainstorm-pane, .daily-pane, .token-panel { padding: 20px 16px; }
+      .letter-sheet { padding: 28px 20px 26px 24px; background-image: linear-gradient(to bottom, transparent 31px, var(--rule-grid) 32px); }
+      .ledger-counts { grid-template-columns: 1fr; }
+      .quarter-grid { grid-template-columns: repeat(2, 1fr); }
+      .writing-stage { padding: 18px 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Top Stationery Bar -->
+  <header class="desk-bar">
+    <div class="desk-bar-inner">
+      <a class="brand" href="#top" aria-label="Ichnaea Style Preview">
+        <!-- Original Ichnaea Compass-Trail Brand Mark -->
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <circle cx="16" cy="16" r="13.5" stroke="var(--accent-denim)" stroke-width="1.5" />
+          <path d="M16 5.5L18.4 13.6L26.5 16L18.4 18.4L16 26.5L13.6 18.4L5.5 16L13.6 13.6Z" fill="var(--accent-denim)" fill-opacity="0.16" stroke="var(--accent-denim)" stroke-width="1.35" stroke-linejoin="round" />
+          <circle cx="16" cy="16" r="2.2" fill="var(--accent-vermilion)" />
+          <path d="M7.5 24.5C11 22 12.5 21 14 19.5" stroke="var(--accent-vermilion)" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="1.5 2.5" />
+        </svg>
+        <span class="brand-name">Ichnaea</span>
+        <span class="brand-tag">Stage 1 · Preview</span>
+      </a>
+
+      <nav class="jump-nav" aria-label="Preview sections">
+        <a href="#dashboard">Dashboard</a>
+        <a href="#writing">Letters &amp; Postcards</a>
+        <a href="#brainstorm-daily">Brainstorm &amp; Daily</a>
+        <a href="#tokens">Tokens &amp; Motifs</a>
+      </nav>
+
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch between Sunlit Desk light mode and Candlelit Study dark mode">
+        <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <span id="themeLabel">Candlelit Study</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="preview-shell" id="top">
+
+    <!-- ========================================================
+         SECTION 1: Frontispiece & Progress Dashboard Spread
+         ======================================================== -->
+    <section id="dashboard" aria-labelledby="h-dashboard">
+      <div class="specimen-head">
+        <div>
+          <div class="eyebrow">01 · Progress Dashboard &amp; Frontispiece</div>
+          <h1 class="specimen-title" id="h-dashboard">Denim-anchored header + open two-page spread</h1>
+        </div>
+        <p class="specimen-note">Borrows the calm authority of the cerulean monthly header, paper-on-paper tipped-in focus note, and vertical month index rail.</p>
+      </div>
+
+      <div class="divider-tabs" role="tablist" aria-label="Sample notebook sections">
+        <div class="divider-tab active" role="tab" aria-selected="true">Dashboard</div>
+        <div class="divider-tab" role="tab" aria-selected="false">Vision &amp; Letters</div>
+        <div class="divider-tab" role="tab" aria-selected="false">Brainstorm</div>
+        <div class="divider-tab" role="tab" aria-selected="false">Yearly Goals</div>
+        <div class="divider-tab" role="tab" aria-selected="false">Quarterly</div>
+        <div class="divider-tab" role="tab" aria-selected="false">Monthly</div>
+        <div class="divider-tab" role="tab" aria-selected="false">Weekly</div>
+        <div class="divider-tab" role="tab" aria-selected="false">Daily</div>
+      </div>
+
+      <div class="notebook-spread" style="border-top-left-radius: 0;">
+        <!-- Denim Slate Hero Header Band -->
+        <div class="denim-band">
+          <div>
+            <div class="hero-year-row">
+              <span class="year-stamp">2027</span>
+              <span class="dominante-label">Theme of the Year · Dominante</span>
+            </div>
+            <h2 class="hero-theme">The Year of the <em>Great Lock-in</em></h2>
+            <p class="hero-sub">Quiet consistency over frantic sprints — build things that last, read deeply, and protect the mornings.</p>
+          </div>
+          <div class="ruler-box">
+            <div class="ruler-top">
+              <span style="font-weight: 600;">Yearly Progress</span>
+              <span class="ruler-pct" id="overallPct">64%</span>
+            </div>
+            <div class="ruler-track" role="progressbar" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" aria-label="Yearly goal progress">
+              <div class="ruler-fill" id="overallBar"></div>
+            </div>
+            <div class="ruler-ticks">
+              <span>Q1 · 92%</span>
+              <span>Q2 · 68%</span>
+              <span>Q3 · 41%</span>
+              <span>Q4 · —</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Open Two-Page Spread + Vertical Index Rail -->
+        <div class="dashboard-wrap">
+          <div class="page-left">
+            <div class="ledger-counts">
+              <div class="ledger-cell">
+                <div class="ledger-num">2</div>
+                <div class="ledger-label"><span class="dot" style="background: var(--accent-sage);"></span>Completed</div>
+              </div>
+              <div class="ledger-cell">
+                <div class="ledger-num">4</div>
+                <div class="ledger-label"><span class="dot" style="background: var(--accent-denim);"></span>Ongoing</div>
+              </div>
+              <div class="ledger-cell">
+                <div class="ledger-num">1</div>
+                <div class="ledger-label"><span class="dot" style="background: var(--accent-ochre);"></span>Pending</div>
+              </div>
+            </div>
+
+            <div class="eyebrow" style="margin-bottom: 8px;">Yearly Goals · Sample Data</div>
+            <div class="goal-list">
+              <article class="goal-row">
+                <div class="goal-row-top">
+                  <div>
+                    <h3 class="goal-title">Read twelve books across four genres</h3>
+                    <div class="goal-meta">
+                      <span class="chip chip-lilac">Learning</span>
+                      <span class="chip chip-sky">Q1–Q4</span>
+                      <span class="mono" style="font-size: 11.5px; color: var(--ink-muted);">8 / 12 books</span>
+                    </div>
+                  </div>
+                  <span class="goal-pct">67%</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill bar-sage" style="width: 67%;"></div></div>
+              </article>
+
+              <article class="goal-row">
+                <div class="goal-row-top">
+                  <div>
+                    <h3 class="goal-title">Ship three independent creative projects</h3>
+                    <div class="goal-meta">
+                      <span class="chip chip-coral">High Priority</span>
+                      <span class="chip chip-yellow">Craft</span>
+                      <span class="mono" style="font-size: 11.5px; color: var(--ink-muted);">2 / 3 shipped</span>
+                    </div>
+                  </div>
+                  <span class="goal-pct">72%</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill bar-denim" style="width: 72%;"></div></div>
+              </article>
+
+              <article class="goal-row">
+                <div class="goal-row-top">
+                  <div>
+                    <h3 class="goal-title">Run a calm, uninjured half-marathon</h3>
+                    <div class="goal-meta">
+                      <span class="chip chip-mint">Health</span>
+                      <span class="chip chip-sky">Q2–Q3</span>
+                      <span class="mono" style="font-size: 11.5px; color: var(--ink-muted);">10k base built</span>
+                    </div>
+                  </div>
+                  <span class="goal-pct">54%</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill bar-denim" style="width: 54%;"></div></div>
+              </article>
+
+              <article class="goal-row">
+                <div class="goal-row-top">
+                  <div>
+                    <h3 class="goal-title">Build a six-month calm emergency cushion</h3>
+                    <div class="goal-meta">
+                      <span class="chip chip-yellow">Foundations</span>
+                      <span class="mono" style="font-size: 11.5px; color: var(--ink-muted);">Starts Q3</span>
+                    </div>
+                  </div>
+                  <span class="goal-pct">20%</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill bar-ochre" style="width: 20%;"></div></div>
+              </article>
+            </div>
+          </div>
+
+          <div class="page-right">
+            <!-- Tipped-in Butter Yellow Focus Note -->
+            <div class="butter-note">
+              <div class="note-header">
+                <h3 class="note-title">Next Actions</h3>
+                <span class="eyebrow">Try ticking</span>
+              </div>
+              <ul class="ink-checklist" id="dashboardChecklist">
+                <li class="ink-item">
+                  <label>
+                    <input type="checkbox" class="ink-checkbox" />
+                    <span>Finish draft essay &amp; send to two readers<br><span class="lineage">Y2 › Q2 › May › W19</span></span>
+                  </label>
+                </li>
+                <li class="ink-item">
+                  <label>
+                    <input type="checkbox" class="ink-checkbox" checked />
+                    <span>Log Sunday 8 km trail run<br><span class="lineage">Y3 › Q2 › May › W19</span></span>
+                  </label>
+                </li>
+                <li class="ink-item">
+                  <label>
+                    <input type="checkbox" class="ink-checkbox" />
+                    <span>Return library biography &amp; pick next novel<br><span class="lineage">Y1 › Q2 › May</span></span>
+                  </label>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Upcoming Milestones -->
+            <div class="milestone-card">
+              <div class="eyebrow">Horizon &amp; Milestones</div>
+              <div class="milestone-row urgent">
+                <div>
+                  <div style="font-weight: 600; font-size: 14px;">Project #2 public release</div>
+                  <div style="font-size: 12.5px; color: var(--ink-muted);">Ship three independent projects</div>
+                </div>
+                <span class="mono" style="font-size: 12px; font-weight: 600; color: var(--accent-vermilion);">May 24</span>
+              </div>
+              <div class="milestone-row">
+                <div>
+                  <div style="font-weight: 600; font-size: 14px;">Mid-year Future Letter check-in</div>
+                  <div style="font-size: 12.5px; color: var(--ink-muted);">Quiet reflection afternoon</div>
+                </div>
+                <span class="mono" style="font-size: 12px; font-weight: 600; color: var(--accent-ochre-text);">Jun 30</span>
+              </div>
+            </div>
+
+            <!-- Period Overview -->
+            <div>
+              <div class="eyebrow">Quarterly Rhythm</div>
+              <div class="quarter-grid">
+                <div class="quarter-box">
+                  <div class="quarter-label"><span>Q1</span><span>92%</span></div>
+                  <div class="quarter-span"><div style="width: 92%;"></div></div>
+                </div>
+                <div class="quarter-box current">
+                  <div class="quarter-label"><span>Q2</span><span>68%</span></div>
+                  <div class="quarter-span"><div style="width: 68%; background: var(--accent-denim);"></div></div>
+                </div>
+                <div class="quarter-box">
+                  <div class="quarter-label"><span>Q3</span><span>41%</span></div>
+                  <div class="quarter-span"><div style="width: 41%; background: var(--accent-ochre);"></div></div>
+                </div>
+                <div class="quarter-box">
+                  <div class="quarter-label"><span>Q4</span><span>—</span></div>
+                  <div class="quarter-span"><div style="width: 0%;"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Vertical Month Index Rail -->
+          <aside class="month-rail" aria-label="Month index tabs">
+            <span class="month-tab">JAN</span>
+            <span class="month-tab">FEB</span>
+            <span class="month-tab">MAR</span>
+            <span class="month-tab">APR</span>
+            <span class="month-tab active">MAY</span>
+            <span class="month-tab">JUN</span>
+            <span class="month-tab">JUL</span>
+            <span class="month-tab">AUG</span>
+            <span class="month-tab">SEP</span>
+            <span class="month-tab">OCT</span>
+            <span class="month-tab">NOV</span>
+            <span class="month-tab">DEC</span>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         SECTION 2: Future Letters & Illustrated Postcard
+         ======================================================== -->
+    <section id="writing" aria-labelledby="h-writing">
+      <div class="specimen-head">
+        <div>
+          <div class="eyebrow">02 · The Writing Desk (Distraction-Free Mode)</div>
+          <h2 class="specimen-title" id="h-writing">Future Letters &amp; Airmail Postcards</h2>
+        </div>
+        <p class="specimen-note">Original SVG horizon artwork, wax seal, postmark stamp, and ruled stationery set in generous optical serif.</p>
+      </div>
+
+      <div class="notebook-spread">
+        <div class="writing-controls">
+          <div class="segmented" role="tablist" aria-label="Stationery format">
+            <button type="button" role="tab" id="tabLetter" aria-selected="true">Future Letter</button>
+            <button type="button" role="tab" id="tabPostcard" aria-selected="false">Airmail Postcard</button>
+          </div>
+          <div style="display: flex; align-items: center; gap: 14px;">
+            <span class="mono" style="font-size: 11.5px; color: var(--accent-sage-text);">● Autosaved just now</span>
+            <button type="button" class="btn-ghost hidden" id="flipPostcardBtn">Flip to Message Side</button>
+          </div>
+        </div>
+
+        <div class="writing-stage surface-graph">
+          <!-- LETTER VIEW -->
+          <article class="letter-sheet" id="letterView">
+            <div class="letter-top">
+              <div>
+                <div class="eyebrow">To · Future Self</div>
+                <div style="font-size: 13px; color: var(--ink-muted); margin-top: 2px;">Written December 2026 · Open December 31, 2027</div>
+              </div>
+              <span class="letter-stamp">ICHNAEA · 2027 · SEALED</span>
+            </div>
+
+            <div class="letter-body">
+              <p class="letter-salutation">Dear Future Me,</p>
+              <p>If you are reading this by lamp-light at the end of December, I hope the year feels quieter and sturdier than the one before it. We called it <em>The Year of the Great Lock-in</em> — not because you hurried, but because you stopped scattering your attention across twelve half-starts.</p>
+              <p>You kept the slow mornings. You read books that surprised you, finished the projects that mattered, and crossed out the noise without guilt. Remember to tell the people you love how grateful you are for the quiet cheerleading along the way.</p>
+            </div>
+
+            <div class="letter-footer">
+              <div>
+                <div style="font-size: 12px; color: var(--ink-muted); margin-bottom: 4px;">With warmth &amp; steady steps,</div>
+                <div class="letter-signoff">Past You, Dec ’26</div>
+              </div>
+              <div class="wax-wrap">
+                <span>Seal preview</span>
+                <!-- Original Scalloped Wax Seal SVG -->
+                <svg width="46" height="46" viewBox="0 0 56 56" fill="none" aria-label="Plum-vermilion wax seal">
+                  <path d="M28 4C33 4 36 7 40 8C44 9 48 13 48 18C48 22 52 25 51 30C50 35 46 38 45 42C43 46 39 49 34 49C30 49 27 52 22 51C17 50 14 46 10 44C6 42 5 37 6 32C7 28 4 24 6 19C8 14 12 11 16 9C20 7 23 4 28 4Z" fill="var(--accent-plum)" />
+                  <circle cx="28" cy="28" r="15" stroke="rgba(255,253,248,0.45)" stroke-width="1.2" />
+                  <path d="M28 18L30.2 25.8L38 28L30.2 30.2L28 38L25.8 30.2L18 28L25.8 25.8Z" fill="rgba(255,253,248,0.85)" />
+                </svg>
+              </div>
+            </div>
+          </article>
+
+          <!-- POSTCARD VIEW -->
+          <div class="postcard-wrap hidden" id="postcardView">
+            <div class="postcard" id="postcardFront">
+              <div class="postcard-art-frame">
+                <!-- Original Bespoke Horizon & Compass Trail SVG Artwork -->
+                <svg viewBox="0 0 800 470" width="100%" height="100%" role="img" aria-label="Original illustration of a quiet dusk horizon with layered hills, pine silhouettes, a rising golden sun, and a dotted footpath leading forward">
+                  <defs>
+                    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#2E527D"/>
+                      <stop offset="52%" stop-color="#7EA0B8"/>
+                      <stop offset="82%" stop-color="#E7C9A5"/>
+                      <stop offset="100%" stop-color="#F6DFC0"/>
+                    </linearGradient>
+                    <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#FFF5D4" stop-opacity="0.95"/>
+                      <stop offset="55%" stop-color="#F3C76B" stop-opacity="0.5"/>
+                      <stop offset="100%" stop-color="#F3C76B" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+                  <!-- Sky -->
+                  <rect width="800" height="470" fill="url(#skyGrad)"/>
+                  <!-- Soft cloud bands -->
+                  <ellipse cx="180" cy="128" rx="110" ry="16" fill="#F8E9D8" fill-opacity="0.22"/>
+                  <ellipse cx="620" cy="108" rx="135" ry="18" fill="#F8E9D8" fill-opacity="0.18"/>
+                  <!-- Crescent & stars -->
+                  <circle cx="118" cy="76" r="2.2" fill="#FFF7E2" fill-opacity="0.8"/>
+                  <circle cx="242" cy="58" r="1.6" fill="#FFF7E2" fill-opacity="0.65"/>
+                  <circle cx="688" cy="72" r="2.4" fill="#FFF7E2" fill-opacity="0.8"/>
+                  <circle cx="722" cy="118" r="1.4" fill="#FFF7E2" fill-opacity="0.6"/>
+                  <!-- Sun -->
+                  <circle cx="515" cy="248" r="108" fill="url(#sunGlow)"/>
+                  <circle cx="515" cy="248" r="46" fill="#F8E2A3"/>
+                  <!-- Distant mountain ridge -->
+                  <path d="M0 300 Q150 232 300 278 T600 262 T800 288 L800 470 L0 470 Z" fill="#5D7384"/>
+                  <!-- Mid rolling hill -->
+                  <path d="M0 338 Q190 282 390 326 T800 310 L800 470 L0 470 Z" fill="#46605B"/>
+                  <!-- Foreground warm hill -->
+                  <path d="M0 388 Q220 342 470 382 T800 364 L800 470 L0 470 Z" fill="#2E4639"/>
+                  <!-- Minimal stylized pine silhouettes -->
+                  <g fill="#23372C">
+                    <path d="M98 378 L112 332 L126 378 Z"/><path d="M104 358 L112 320 L120 358 Z"/>
+                    <path d="M134 382 L145 344 L156 382 Z"/>
+                    <path d="M640 374 L654 328 L668 374 Z"/>
+                    <path d="M674 378 L692 318 L710 378 Z"/>
+                    <path d="M718 372 L730 338 L742 372 Z"/>
+                  </g>
+                  <!-- Winding dotted footpath ("Ichnaea") -->
+                  <path d="M275 470 C305 426 420 422 440 390 C456 364 490 344 508 318" stroke="#F8E8C8" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="2 12" fill="none" opacity="0.88"/>
+                  <!-- Subtle postcard title -->
+                  <text x="42" y="54" fill="#FFF7E6" font-family="JetBrains Mono, monospace" font-size="13" letter-spacing="3.5" opacity="0.92">GREETINGS FROM</text>
+                  <text x="42" y="96" fill="#FFF7E6" font-family="Fraunces, Georgia, serif" font-size="40" font-weight="500">December 2027</text>
+                  <text x="42" y="122" fill="#FFF2D6" font-family="Fraunces, Georgia, serif" font-style="italic" font-size="18" opacity="0.92">The Year of the Great Lock-in</text>
+                  <!-- Subtle inset inner border -->
+                  <rect x="14" y="14" width="772" height="442" rx="6" fill="none" stroke="#FFF7E6" stroke-opacity="0.28" stroke-width="1"/>
+                </svg>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 4px 2px; font-size: 12px; color: var(--ink-muted);">
+                <span class="mono">POSTCARD NO. 01 · PAR AVION</span>
+                <span>Original vector artwork — click <strong>Flip</strong> to read the message</span>
+              </div>
+            </div>
+
+            <div class="postcard hidden" id="postcardBack">
+              <div class="postcard-back-grid">
+                <div class="postcard-msg">
+                  <div>
+                    <div class="eyebrow" style="margin-bottom: 12px; color: var(--accent-plum);">A Note From Year’s End</div>
+                    <p style="margin: 0;">We made it! Twelve books read, the half-marathon medal hanging on the corkboard, and the studio project finally out in the world. Sending love from a very calm December desk.</p>
+                  </div>
+                  <div class="letter-signoff" style="font-size: 1.65rem; margin-top: 18px;">— Future Me, ’27</div>
+                </div>
+                <div class="postcard-addr">
+                  <div class="stamp-row">
+                    <!-- Circular Postmark Cancellation Stamp -->
+                    <svg width="78" height="48" viewBox="0 0 96 58" fill="none" aria-label="Air mail postmark stamp">
+                      <circle cx="28" cy="29" r="24" stroke="var(--accent-vermilion)" stroke-width="1.4" opacity="0.78"/>
+                      <circle cx="28" cy="29" r="17" stroke="var(--accent-vermilion)" stroke-width="1" stroke-dasharray="2 2" opacity="0.7"/>
+                      <text x="28" y="27" text-anchor="middle" fill="var(--accent-vermilion)" font-family="JetBrains Mono, monospace" font-size="7" font-weight="700" letter-spacing="0.8">ICHNAEA</text>
+                      <text x="28" y="36" text-anchor="middle" fill="var(--accent-vermilion)" font-family="JetBrains Mono, monospace" font-size="7" font-weight="600">2027</text>
+                      <path d="M54 18 Q64 14 74 18 T94 18 M54 29 Q64 25 74 29 T94 29 M54 40 Q64 36 74 40 T94 40" stroke="var(--accent-vermilion)" stroke-width="1.2" opacity="0.65"/>
+                    </svg>
+                    <div class="postage-stamp" aria-hidden="true">
+                      <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+                        <circle cx="16" cy="16" r="11" stroke="currentColor" stroke-width="1.4"/>
+                        <path d="M16 7L18 14L25 16L18 18L16 25L14 18L7 16L14 14Z" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1.2"/>
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="address-lines">
+                    <div class="address-line">To: Mom, Dad &amp; Future Me</div>
+                    <div class="address-line">Home Desk · Window Seat</div>
+                    <div class="address-line">December 31, 2027</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         SECTION 3: Brainstorming Graph Pad + Daily Tipped-In Sheet
+         ======================================================== -->
+    <section id="brainstorm-daily" aria-labelledby="h-bd">
+      <div class="specimen-head">
+        <div>
+          <div class="eyebrow">03 · Explore &amp; Follow Through</div>
+          <h2 class="specimen-title" id="h-bd">Brainstorming Graph Pad &amp; Daily Sheet</h2>
+        </div>
+        <p class="specimen-note">Click any brainstorm line below to test pastel highlighting or vermilion strikethrough. Daily tasks sit beside a sage-mint focus block sheet.</p>
+      </div>
+
+      <div class="notebook-spread">
+        <div class="split-spread">
+          <!-- Brainstorming Graph Paper -->
+          <div class="brainstorm-pane surface-graph">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
+              <div>
+                <div class="eyebrow">Brainstorming Space</div>
+                <h3 style="margin: 2px 0 0; font-family: var(--font-display); font-size: 1.25rem;">What should 2027 hold?</h3>
+              </div>
+              <div class="ink-toolbar" role="group" aria-label="Brainstorm marker tools">
+                <button type="button" class="swatch-btn" data-tool="yellow" style="background: var(--hl-yellow);" title="Highlight yellow" aria-pressed="true" aria-label="Butter yellow highlighter"></button>
+                <button type="button" class="swatch-btn" data-tool="coral" style="background: var(--hl-coral);" title="Highlight coral" aria-pressed="false" aria-label="Blush coral highlighter"></button>
+                <button type="button" class="swatch-btn" data-tool="mint" style="background: var(--hl-mint);" title="Highlight mint" aria-pressed="false" aria-label="Sage mint highlighter"></button>
+                <button type="button" class="swatch-btn" data-tool="lilac" style="background: var(--hl-lilac);" title="Highlight lilac" aria-pressed="false" aria-label="Lilac highlighter"></button>
+                <button type="button" class="tool-pill" data-tool="strike" aria-pressed="false">Strike</button>
+              </div>
+            </div>
+
+            <div class="brainstorm-list" id="brainstormList">
+              <p class="b-line" tabindex="0"><span class="b-hl-yellow">Protect the first 90 minutes of every weekday morning for deep work.</span></p>
+              <p class="b-line" tabindex="0">Learn to bake proper sourdough every other weekend.</p>
+              <p class="b-line" tabindex="0"><span class="b-strike">Try five different productivity apps in January</span> — no, stay in one notebook.</p>
+              <p class="b-line" tabindex="0"><span class="b-hl-mint">Train patiently for an autumn half-marathon with zero skipped recovery days.</span></p>
+              <p class="b-line" tabindex="0"><span class="b-hl-lilac">Keep a postcard box of small wins to re-read next winter.</span></p>
+            </div>
+
+            <div style="font-size: 12px; color: var(--ink-muted); margin-top: auto; display: flex; justify-content: space-between; align-items: center;">
+              <span>Tip: pick a marker above and click any line</span>
+              <span class="mono">4 highlights → Goals</span>
+            </div>
+          </div>
+
+          <!-- Daily Planner (Tipped-in Ruled Pad + Sage-Mint Focus Sheet) -->
+          <div class="daily-pane">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px;">
+              <div>
+                <div class="eyebrow">Daily Sheet · W19</div>
+                <h3 style="margin: 2px 0 0; font-family: var(--font-display); font-size: 1.25rem;">Tuesday, May 12</h3>
+              </div>
+              <span class="mono" style="font-size: 11.5px; color: var(--ink-muted);">3 goal-linked · 2 standalone</span>
+            </div>
+
+            <div class="daily-insert">
+              <div class="ruled-pad surface-ruled">
+                <div class="eyebrow" style="margin-bottom: 10px;">Today’s Actions</div>
+                <ul class="ink-checklist">
+                  <li class="ink-item">
+                    <label>
+                      <input type="checkbox" class="ink-checkbox" checked />
+                      <span>Read 20 pages of morning book<br><span class="lineage">Y1 › Q2 › May</span></span>
+                    </label>
+                  </li>
+                  <li class="ink-item">
+                    <label>
+                      <input type="checkbox" class="ink-checkbox" />
+                      <span>Outline chapter 3 &amp; verify sketches<br><span class="lineage">Y2 › Q2 › W19</span></span>
+                    </label>
+                  </li>
+                  <li class="ink-item">
+                    <label>
+                      <input type="checkbox" class="ink-checkbox" />
+                      <span>Easy 5 km run before sunset<br><span class="lineage">Y3 › Q2 › W19</span></span>
+                    </label>
+                  </li>
+                </ul>
+
+                <div class="eyebrow" style="margin: 16px 0 8px; padding-top: 10px; border-top: 1px dashed var(--rule-strong);">Standalone Life Tasks</div>
+                <ul class="ink-checklist">
+                  <li class="ink-item">
+                    <label>
+                      <input type="checkbox" class="ink-checkbox" />
+                      <span>Pick up prescriptions &amp; tea leaves</span>
+                    </label>
+                  </li>
+                  <li class="ink-item">
+                    <label>
+                      <input type="checkbox" class="ink-checkbox" checked />
+                      <span>Water balcony ferns</span>
+                    </label>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Soft Sage-Mint Time-Block Insert (Image 4 homage) -->
+              <div class="mint-sheet">
+                <div class="eyebrow" style="color: var(--accent-sage-text); margin-bottom: 8px;">Time-Block Insert</div>
+                <div class="time-row">
+                  <span class="time-slot">07:30</span>
+                  <span>Tea + 20 min reading</span>
+                </div>
+                <div class="time-row">
+                  <span class="time-slot">09:00</span>
+                  <span>Deep focus block</span>
+                </div>
+                <div class="time-row">
+                  <span class="time-slot">12:30</span>
+                  <span>Walk outside + lunch</span>
+                </div>
+                <div class="time-row">
+                  <span class="time-slot">17:30</span>
+                  <span>Easy 5 km run</span>
+                </div>
+                <div class="time-row">
+                  <span class="time-slot">21:00</span>
+                  <span>Screens away &amp; rest</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         SECTION 4: Color Tokens, Typography & Original Motifs
+         ======================================================== -->
+    <section id="tokens" aria-labelledby="h-tokens">
+      <div class="specimen-head">
+        <div>
+          <div class="eyebrow">04 · System Specimen</div>
+          <h2 class="specimen-title" id="h-tokens">Verified Palette, Type Voices &amp; Original Motifs</h2>
+        </div>
+        <p class="specimen-note">Toggle the theme at top right to inspect both <em>Sunlit Desk</em> and <em>Candlelit Study</em> palettes live.</p>
+      </div>
+
+      <div class="token-panel">
+        <div class="swatch-grid">
+          <div class="swatch-card">
+            <div class="swatch-color" style="background: var(--bg-paper);"></div>
+            <div class="swatch-info"><div class="swatch-name">Paper Canvas</div><div class="swatch-hex">--bg-paper</div></div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-color" style="background: var(--bg-butter-soft);"></div>
+            <div class="swatch-info"><div class="swatch-name">Butter Focus</div><div class="swatch-hex">--bg-butter-soft</div></div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-color" style="background: var(--bg-mint-soft);"></div>
+            <div class="swatch-info"><div class="swatch-name">Sage Sheet</div><div class="swatch-hex">--bg-mint-soft</div></div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-color" style="background: var(--accent-denim);"></div>
+            <div class="swatch-info"><div class="swatch-name">Denim Slate</div><div class="swatch-hex">--accent-denim</div></div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-color" style="background: var(--accent-vermilion);"></div>
+            <div class="swatch-info"><div class="swatch-name">Vermilion Ink</div><div class="swatch-hex">--accent-vermilion</div></div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-color" style="background: var(--accent-ochre);"></div>
+            <div class="swatch-info"><div class="swatch-name">Ochre Brass</div><div class="swatch-hex">--accent-ochre</div></div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-color" style="background: var(--accent-sage);"></div>
+            <div class="swatch-info"><div class="swatch-name">Forest Sage</div><div class="swatch-hex">--accent-sage</div></div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-color" style="background: var(--accent-plum);"></div>
+            <div class="swatch-info"><div class="swatch-name">Plum Berry</div><div class="swatch-hex">--accent-plum</div></div>
+          </div>
+        </div>
+
+        <div class="type-motifs-grid">
+          <div>
+            <div class="eyebrow" style="margin-bottom: 6px;">Three-Voice Typography (+ Signature)</div>
+            <div class="type-row">
+              <span class="serif" style="font-size: 1.85rem; font-weight: 500; line-height: 1.1;">Fraunces Optical Serif</span>
+              <span class="mono" style="font-size: 11px; color: var(--ink-muted);">Titles · Letters</span>
+            </div>
+            <div class="type-row">
+              <span style="font-size: 1.1rem; font-weight: 600;">Plus Jakarta Sans for crisp UI &amp; forms</span>
+              <span class="mono" style="font-size: 11px; color: var(--ink-muted);">Interface · Tasks</span>
+            </div>
+            <div class="type-row">
+              <span class="mono" style="font-size: 0.95rem; font-weight: 500;">2027 · Q1–Q4 · W19 · 64.2%</span>
+              <span class="mono" style="font-size: 11px; color: var(--ink-muted);">Index · Tabular</span>
+            </div>
+            <div class="type-row" style="border-bottom: none;">
+              <span style="font-family: var(--font-hand); font-size: 1.75rem;">With steady steps, Dec ’27</span>
+              <span class="mono" style="font-size: 11px; color: var(--ink-muted);">Signature only</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="eyebrow" style="margin-bottom: 10px;">Original Vector Motifs</div>
+            <div class="motif-grid">
+              <div class="motif-box">
+                <svg width="42" height="42" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                  <circle cx="18" cy="18" r="15" stroke="var(--accent-denim)" stroke-width="1.5"/>
+                  <path d="M18 6L20.8 15.2L30 18L20.8 20.8L18 30L15.2 20.8L6 18L15.2 15.2Z" fill="var(--accent-denim)" fill-opacity="0.16" stroke="var(--accent-denim)" stroke-width="1.3"/>
+                  <circle cx="18" cy="18" r="2.2" fill="var(--accent-vermilion)"/>
+                </svg>
+                <span class="motif-label">Compass Mark</span>
+              </div>
+              <div class="motif-box">
+                <svg width="42" height="42" viewBox="0 0 42 42" fill="none" aria-hidden="true">
+                  <path d="M15 24V12C15 8.1 18.1 5 22 5C25.9 5 29 8.1 29 12V28C29 33 25 37 20 37C15 37 11 33 11 28V14" stroke="var(--accent-ochre-text)" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <span class="motif-label">Brass Clip</span>
+              </div>
+              <div class="motif-box">
+                <svg width="86" height="42" viewBox="0 0 96 48" fill="none" aria-hidden="true">
+                  <circle cx="24" cy="24" r="19" stroke="var(--accent-vermilion)" stroke-width="1.4"/>
+                  <text x="24" y="27" text-anchor="middle" fill="var(--accent-vermilion)" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700">2027</text>
+                  <path d="M46 16 Q56 12 66 16 T88 16 M46 24 Q56 20 66 24 T88 24 M46 32 Q56 28 66 32 T88 32" stroke="var(--accent-vermilion)" stroke-width="1.2" opacity="0.7"/>
+                </svg>
+                <span class="motif-label">Postmark</span>
+              </div>
+              <div class="motif-box">
+                <svg width="56" height="28" viewBox="0 0 56 28" fill="none" aria-hidden="true">
+                  <path d="M6 20 C16 6 28 24 46 10" stroke="var(--accent-sage)" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1.5 6.5"/>
+                  <circle cx="48" cy="9" r="3.5" fill="var(--accent-vermilion)"/>
+                </svg>
+                <span class="motif-label">Dotted Trail</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Micro-controls & Tag Specimen -->
+        <div class="controls-row">
+          <button type="button" class="btn-primary">New Yearly Goal</button>
+          <button type="button" class="btn-ghost">Export Backup</button>
+          <button type="button" class="btn-danger">Delete Entry</button>
+          <input class="text-input" type="text" placeholder="Quick-add daily task…" aria-label="Sample task input" />
+          <span class="chip chip-yellow">Foundations</span>
+          <span class="chip chip-coral">Urgent</span>
+          <span class="chip chip-mint">On track</span>
+          <span class="chip chip-lilac">Reflection</span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="preview-footer">
+      Ichnaea · Stage 1 Visual Style Preview · No application code has been written yet · Ready for your feedback
+    </footer>
+  </main>
+
+  <script>
+    // Theme Toggle: Sunlit Desk (light) <-> Candlelit Study (dark)
+    const root = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const themeLabel = document.getElementById('themeLabel');
+    const themeIcon = document.getElementById('themeIcon');
+
+    const moonPath = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+    const sunPath = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>';
+
+    themeToggle.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-theme', next);
+      themeLabel.textContent = next === 'dark' ? 'Sunlit Desk' : 'Candlelit Study';
+      themeIcon.innerHTML = next === 'dark' ? sunPath : moonPath;
+    });
+
+    // Letter vs Postcard segmented tabs + Postcard flip
+    const tabLetter = document.getElementById('tabLetter');
+    const tabPostcard = document.getElementById('tabPostcard');
+    const letterView = document.getElementById('letterView');
+    const postcardView = document.getElementById('postcardView');
+    const flipBtn = document.getElementById('flipPostcardBtn');
+    const postcardFront = document.getElementById('postcardFront');
+    const postcardBack = document.getElementById('postcardBack');
+    let showingBack = false;
+
+    tabLetter.addEventListener('click', () => {
+      tabLetter.setAttribute('aria-selected', 'true');
+      tabPostcard.setAttribute('aria-selected', 'false');
+      letterView.classList.remove('hidden');
+      postcardView.classList.add('hidden');
+      flipBtn.classList.add('hidden');
+    });
+
+    tabPostcard.addEventListener('click', () => {
+      tabLetter.setAttribute('aria-selected', 'false');
+      tabPostcard.setAttribute('aria-selected', 'true');
+      letterView.classList.add('hidden');
+      postcardView.classList.remove('hidden');
+      flipBtn.classList.remove('hidden');
+    });
+
+    flipBtn.addEventListener('click', () => {
+      showingBack = !showingBack;
+      postcardFront.classList.toggle('hidden', showingBack);
+      postcardBack.classList.toggle('hidden', !showingBack);
+      flipBtn.textContent = showingBack ? 'Flip to Artwork Side' : 'Flip to Message Side';
+    });
+
+    // Interactive brainstorm marker demo
+    let activeTool = 'yellow';
+    document.querySelectorAll('[data-tool]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeTool = btn.dataset.tool;
+        document.querySelectorAll('[data-tool]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      });
+    });
+
+    document.querySelectorAll('#brainstormList .b-line').forEach((line) => {
+      const toggleLine = () => {
+        const text = line.textContent;
+        const hasSame =
+          (activeTool === 'strike' && line.querySelector('.b-strike')) ||
+          (activeTool !== 'strike' && line.querySelector('.b-hl-' + activeTool));
+        if (hasSame) {
+          line.textContent = text;
+        } else if (activeTool === 'strike') {
+          line.innerHTML = '';
+          const s = document.createElement('span');
+          s.className = 'b-strike';
+          s.textContent = text;
+          line.appendChild(s);
+        } else {
+          line.innerHTML = '';
+          const span = document.createElement('span');
+          span.className = 'b-hl-' + activeTool;
+          span.textContent = text;
+          line.appendChild(span);
+        }
+      };
+      line.addEventListener('click', toggleLine);
+      line.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleLine();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
